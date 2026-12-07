@@ -4,7 +4,6 @@ all : report/count_report.html
 
 clean :
 	rm -f results/isles.dat results/figure/isles.png results/abyss.dat results/figure/abyss.png results/last.dat results/figure/last.png results/sierra.dat results/figure/sierra.png
-	rm -f results/*.dat$'\r'
 	rm -f report/count_report.html
 	rm -rf report/count_report_files
 
@@ -34,3 +33,4 @@ results/figure/sierra.png : results/sierra.dat scripts/plotcount.py
 
 report/count_report.html : report/count_report.qmd results/figure/isles.png results/figure/abyss.png results/figure/last.png results/figure/sierra.png
 	quarto render report/count_report.qmd
+	
